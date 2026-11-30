@@ -42,13 +42,13 @@ infrastructure:
     accessKey: "rustfsautumn"
     secretKey: "rustfsautumn"
     # Post-install/post-upgrade Helm hook Job that ensures `bucket` exists on
-    # `endpoint`. Idempotent (`mc mb --ignore-existing`). Disable if the
+    # `endpoint`. Idempotent (`rclone mkdir`). Disable if the
     # bucket is managed out of band.
     bucketInit:
       enabled: true
       image:
-        repository: minio/mc
-        tag: latest
+        repository: rclone/rclone
+        tag: "1.76.0"
         pullPolicy: ""
       backoffLimit: 6
       activeDeadlineSeconds: 300

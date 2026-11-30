@@ -22,16 +22,22 @@ spec:
     spec:
       restartPolicy: OnFailure
       containers:
-        - name: mc
+        - name: bucket-init
           image: "{{ .Values.infrastructure.rustfs.bucketInit.image.repository }}:{{ .Values.infrastructure.rustfs.bucketInit.image.tag }}"
           imagePullPolicy: {{ .Values.infrastructure.rustfs.bucketInit.image.pullPolicy | default .Values.global.imagePullPolicy }}
           env:
-            - name: RUSTFS_ENDPOINT
+            - name: RCLONE_CONFIG_RFS_TYPE
+              value: s3
+            - name: RCLONE_CONFIG_RFS_PROVIDER
+              value: Other
+            - name: RCLONE_CONFIG_RFS_ENDPOINT
               value: {{ .Values.infrastructure.rustfs.endpoint | quote }}
-            - name: RUSTFS_ACCESS_KEY
+            - name: RCLONE_CONFIG_RFS_ACCESS_KEY_ID
               value: {{ .Values.infrastructure.rustfs.accessKey | quote }}
-            - name: RUSTFS_SECRET_KEY
+            - name: RCLONE_CONFIG_RFS_SECRET_ACCESS_KEY
               value: {{ .Values.infrastructure.rustfs.secretKey | quote }}
+            - name: RCLONE_CONFIG_RFS_FORCE_PATH_STYLE
+              value: "true"
             - name: RUSTFS_BUCKET
               value: {{ .Values.infrastructure.rustfs.bucket | quote }}
           command:
@@ -39,13 +45,13 @@ spec:
             - -c
             - |
               set -e
-              echo "Waiting for rustfs at $RUSTFS_ENDPOINT ..."
-              until mc alias set rfs "$RUSTFS_ENDPOINT" "$RUSTFS_ACCESS_KEY" "$RUSTFS_SECRET_KEY" >/dev/null 2>&1; do
+              echo "Waiting for rustfs at $RCLONE_CONFIG_RFS_ENDPOINT ..."
+              until rclone lsd rfs: >/dev/null 2>&1; do
                 echo "rustfs not ready, retry in 3s"
                 sleep 3
               done
               echo "Ensuring bucket: $RUSTFS_BUCKET"
-              mc mb --ignore-existing "rfs/$RUSTFS_BUCKET"
+              rclone mkdir "rfs:$RUSTFS_BUCKET"
               echo "Done."
           resources:
             {{- toYaml .Values.infrastructure.rustfs.bucketInit.resources | nindent 12 }}

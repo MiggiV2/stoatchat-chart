@@ -1,0 +1,42 @@
+suite: rustfs bucket init
+templates:
+  - job-rustfs-bucket-init.yaml
+tests:
+  - it: creates the bucket with a pinned rclone image instead of the withdrawn minio/mc
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: rclone/rclone:1.76.0
+      - matchRegex:
+          path: spec.template.spec.containers[0].command[2]
+          pattern: 'rclone mkdir "rfs:\$RUSTFS_BUCKET"'
+      - notMatchRegex:
+          path: spec.template.spec.containers[0].command[2]
+          pattern: '\bmc '
+
+  - it: configures the rclone remote for the rustfs endpoint with path-style addressing
+    set:
+      infrastructure.rustfs.endpoint: http://rustfs:9000
+      infrastructure.rustfs.accessKey: ak
+      infrastructure.rustfs.secretKey: sk
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_RFS_ENDPOINT
+            value: http://rustfs:9000
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_RFS_ACCESS_KEY_ID
+            value: ak
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_RFS_SECRET_ACCESS_KEY
+            value: sk
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_RFS_FORCE_PATH_STYLE
+            value: "true"
