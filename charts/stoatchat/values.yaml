@@ -312,7 +312,7 @@ components:
       turnTlsPort: 5349
   web:
     enabled: true
-    image: ghcr.io/stoatchat/for-web:9fd140a # v0.17.0
+    image: ghcr.io/stoatchat/for-web:3df2bef # v0.18.3
     replicaCount: 1
     port: 5000
     resources:
