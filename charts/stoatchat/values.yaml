@@ -48,7 +48,7 @@ infrastructure:
       enabled: true
       image:
         repository: rclone/rclone
-        tag: "1.76.0"
+        tag: "1.76.1"
         pullPolicy: ""
       backoffLimit: 6
       activeDeadlineSeconds: 300
