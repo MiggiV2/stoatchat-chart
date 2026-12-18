@@ -1,15 +1,15 @@
 dependencies:
 - name: mongodb
   repository: https://charts.bitnami.com/bitnami
-  version: 20.0.24
+  version: 20.0.26
 - name: valkey
   repository: https://groundhog2k.github.io/helm-charts
-  version: 2.4.3
+  version: 2.4.4
 - name: rabbitmq
   repository: https://groundhog2k.github.io/helm-charts
   version: 2.3.11
 - name: rustfs
   repository: https://rustfs.github.io/helm
-  version: 1.0.7
-digest: sha256:c3c58d8fe2a83fff29622c8a3e389cad0585b355ec5db47d805c9c4b621d192a
-generated: "2026-12-02T23:49:41.071794928Z"
+  version: 1.1.0
+digest: sha256:c86ce99f1901be9656bc0942e5c8326fddf229384ddbf4a1e13746157ac41048
+generated: "2026-12-18T23:26:39.393962337Z"
