@@ -6,7 +6,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: rclone/rclone:1.76.0
+          value: rclone/rclone:1.76.1
       - matchRegex:
           path: spec.template.spec.containers[0].command[2]
           pattern: 'rclone mkdir "rfs:\$RUSTFS_BUCKET"'
